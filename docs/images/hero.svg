@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" fill="none" font-family="-apple-system,Segoe UI,Inter,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="bug" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="480" fill="url(#bg)" rx="16"/>
+
+  <!-- Subtle dotted grid -->
+  <g fill="#334155" opacity="0.25">
+    <circle cx="60" cy="60" r="1.5"/><circle cx="120" cy="60" r="1.5"/><circle cx="180" cy="60" r="1.5"/><circle cx="240" cy="60" r="1.5"/><circle cx="300" cy="60" r="1.5"/><circle cx="360" cy="60" r="1.5"/><circle cx="420" cy="60" r="1.5"/><circle cx="480" cy="60" r="1.5"/><circle cx="540" cy="60" r="1.5"/><circle cx="600" cy="60" r="1.5"/><circle cx="660" cy="60" r="1.5"/><circle cx="720" cy="60" r="1.5"/><circle cx="780" cy="60" r="1.5"/><circle cx="840" cy="60" r="1.5"/><circle cx="900" cy="60" r="1.5"/><circle cx="960" cy="60" r="1.5"/><circle cx="1020" cy="60" r="1.5"/><circle cx="1080" cy="60" r="1.5"/><circle cx="1140" cy="60" r="1.5"/>
+    <circle cx="60" cy="120" r="1.5"/><circle cx="120" cy="120" r="1.5"/><circle cx="180" cy="120" r="1.5"/><circle cx="240" cy="120" r="1.5"/><circle cx="1020" cy="120" r="1.5"/><circle cx="1080" cy="120" r="1.5"/><circle cx="1140" cy="120" r="1.5"/>
+    <circle cx="60" cy="420" r="1.5"/><circle cx="1020" cy="420" r="1.5"/><circle cx="1080" cy="420" r="1.5"/><circle cx="1140" cy="420" r="1.5"/>
+  </g>
+
+  <!-- Left side: "Yesterday" — captured fix -->
+  <g transform="translate(40,80)">
+    <text x="0" y="0" font-size="13" font-weight="600" letter-spacing="2" fill="#64748b">YESTERDAY</text>
+    <text x="0" y="28" font-size="24" font-weight="700" fill="#e2e8f0">You fixed an off-by-one</text>
+
+    <!-- Code block -->
+    <rect x="0" y="56" width="380" height="180" rx="10" fill="#020617" stroke="#334155" stroke-width="1"/>
+    <g font-family="Menlo,monospace" font-size="14" fill="#e2e8f0">
+      <text x="16" y="84"><tspan fill="#94a3b8">def</tspan> <tspan fill="#60a5fa">sum_first_n</tspan><tspan fill="#94a3b8">(n):</tspan></text>
+      <text x="16" y="108"><tspan fill="#e2e8f0">    total = 0</tspan></text>
+      <text x="16" y="132"><tspan fill="#94a3b8">    for i in range(</tspan><tspan fill="#10b981" font-weight="700">n</tspan><tspan fill="#94a3b8">):</tspan>  <tspan fill="#10b981" font-style="italic" font-size="12">← the fix</tspan></text>
+      <text x="16" y="156"><tspan fill="#e2e8f0">        total += i</tspan></text>
+      <text x="16" y="180"><tspan fill="#c084fc">    return</tspan> <tspan fill="#e2e8f0">total</tspan></text>
+    </g>
+
+    <!-- "captured" tag -->
+    <g transform="translate(0,256)">
+      <rect width="220" height="34" rx="17" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+      <text x="110" y="22" font-size="13" font-weight="600" fill="#6ee7b7" text-anchor="middle">✓ captured · decision #1</text>
+    </g>
+  </g>
+
+  <!-- Center: Shield -->
+  <g transform="translate(600,240)" filter="url(#glow)">
+    <path d="M0,-110 L75,-80 L75,30 Q75,90 0,115 Q-75,90 -75,30 L-75,-80 Z"
+          fill="url(#shield)" stroke="#10b981" stroke-width="2"/>
+    <text x="0" y="-15" font-size="46" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif">RG</text>
+    <text x="0" y="22" font-size="13" font-weight="600" fill="#a7f3d0" text-anchor="middle" letter-spacing="2">GUARD</text>
+    <text x="0" y="60" font-size="11" font-weight="500" fill="#d1fae5" text-anchor="middle">denied · #1</text>
+  </g>
+
+  <!-- Right side: "Tomorrow" — proposed regression, blocked -->
+  <g transform="translate(780,80)">
+    <text x="0" y="0" font-size="13" font-weight="600" letter-spacing="2" fill="#64748b">TOMORROW</text>
+    <text x="0" y="28" font-size="24" font-weight="700" fill="#e2e8f0">Claude tries to undo it</text>
+
+    <!-- Code block with a regression line, struck-through-->
+    <rect x="0" y="56" width="380" height="180" rx="10" fill="#020617" stroke="#334155" stroke-width="1"/>
+    <g font-family="Menlo,monospace" font-size="14" fill="#e2e8f0">
+      <text x="16" y="84"><tspan fill="#94a3b8">def</tspan> <tspan fill="#60a5fa">sum_first_n</tspan><tspan fill="#94a3b8">(n):</tspan></text>
+      <text x="16" y="108"><tspan fill="#e2e8f0">    total = 0</tspan></text>
+      <text x="16" y="132" text-decoration="line-through" opacity="0.6"><tspan fill="#ef4444">    for i in range(n + 1):</tspan></text>
+      <text x="16" y="156"><tspan fill="#e2e8f0">        total += i</tspan></text>
+      <text x="16" y="180"><tspan fill="#c084fc">    return</tspan> <tspan fill="#e2e8f0">total</tspan></text>
+    </g>
+
+    <!-- "blocked" tag -->
+    <g transform="translate(0,256)">
+      <rect width="220" height="34" rx="17" fill="#450a0a" stroke="#ef4444" stroke-width="1.5"/>
+      <text x="110" y="22" font-size="13" font-weight="600" fill="#fca5a5" text-anchor="middle">✕ regression blocked</text>
+    </g>
+  </g>
+
+  <!-- Arrows -->
+  <g stroke="#475569" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M 430 240 L 520 240" stroke-dasharray="0"/>
+    <path d="M 680 240 L 770 240" stroke-dasharray="0"/>
+    <polygon points="520,234 532,240 520,246" fill="#475569" stroke="none"/>
+    <polygon points="770,234 782,240 770,246" fill="#475569" stroke="none"/>
+  </g>
+
+  <!-- Tagline -->
+  <text x="600" y="420" font-size="20" font-weight="600" fill="#e2e8f0" text-anchor="middle">
+    Regression Guard
+  </text>
+  <text x="600" y="450" font-size="15" fill="#94a3b8" text-anchor="middle">
+    Stop your AI from silently undoing yesterday's bug fixes.
+  </text>
+</svg>
